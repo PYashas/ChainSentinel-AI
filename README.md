@@ -1,60 +1,90 @@
-# ChainSentinel AI
+# 🛡️ ChainSentinel AI
 
-**AI-Assisted Blockchain Transaction Risk Monitoring and Investigation**
+### AI-Assisted Blockchain Transaction Risk Monitoring & Investigation
 
-ChainSentinel AI is an educational cybersecurity project that collects Ethereum Sepolia testnet transactions, analyses wallet activity, assigns rule-based review priorities, and uses Google's Gemini API to generate investigation explanations.
+ChainSentinel AI is a Python-based cybersecurity project that monitors Ethereum Sepolia testnet transactions, analyses blockchain activity using rule-based detection, and generates AI-assisted investigation reports using Google Gemini.
 
-## Features
+The project demonstrates how blockchain data collection, security analytics, and generative AI can work together in a single investigation workflow.
 
-- Ethereum Sepolia blockchain data collection using Web3.py
-- Historical transaction collection and CSV exports
-- Wallet activity analysis using Pandas
-- Rule-based transaction risk scoring
-- Interactive Streamlit monitoring dashboard
-- Gemini-powered transaction investigation explanations
-- Downloadable transaction reports
+## 🚀 Key Features
 
-## Technology Stack
+- **Blockchain Monitoring:** Retrieve Ethereum Sepolia transactions and transaction receipts using Web3.py.
+- **Historical Data Collection:** Collect transaction records from recent blocks.
+- **Wallet Behaviour Analysis:** Analyse sender frequency, transaction values, gas usage and failed executions.
+- **Risk Detection Engine:** Apply transparent heuristic rules to prioritise transactions for review.
+- **Interactive Dashboard:** Visualise transaction data and review priorities with Streamlit.
+- **AI Investigation Assistant:** Generate evidence-grounded explanations and recommended investigation steps using Gemini.
+- **CSV Reporting:** Export transaction analysis results for further investigation.
 
-- Python
-- Web3.py
-- Pandas
-- Streamlit
-- Google Gemini API
-- python-dotenv
-- Git and GitHub
+## 🏗️ System Architecture
 
-## Project Workflow
+```text
+Ethereum Sepolia Testnet
+          |
+          v
+   Python + Web3.py
+          |
+          v
+  Transaction Collection
+          |
+          v
+   CSV Data Processing
+          |
+          v
+  Pandas + Risk Engine
+          |
+          v
+   Streamlit Dashboard
+          |
+          v
+   Select Transaction
+          |
+          v
+     Gemini API
+          |
+          v
+  AI Investigation Report
+```
 
-1. Collect blockchain transactions from Ethereum Sepolia.
-2. Process transaction data and wallet activity.
-3. Apply predefined risk-scoring rules.
-4. Display transaction review priorities in Streamlit.
-5. Select a transaction for AI-assisted investigation.
-6. Review the generated explanation and recommended investigation steps.
+## 🛠️ Technology Stack
 
-## Risk Detection
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| Web3.py | Ethereum blockchain connectivity |
+| Pandas | Data processing and analysis |
+| Streamlit | Interactive web dashboard |
+| Google Gemini API | AI-assisted investigation |
+| python-dotenv | Environment-variable configuration |
+| Git & GitHub | Version control |
 
-The demonstration risk engine uses the following indicators:
+## 🔎 Risk Detection Rules
 
-| Indicator | Score |
+| Detection indicator | Score |
 |---|---:|
 | Failed transaction | +30 |
-| Gas used above 200,000 | +20 |
-| Native ETH value above 10 ETH | +20 |
+| Gas usage above 200,000 | +20 |
+| Native ETH transfer above 10 ETH | +20 |
 | Sender appears at least five times in the sampled data | +20 |
 
-Review priorities:
+**Review priority thresholds:**
 
-- High: score of 50 or above
-- Medium: score of 20–49
+- High: score ≥ 50
+- Medium: score 20–49
 - Low: score below 20
 
-These are heuristic scores, not probabilities of fraud.
+These scores represent heuristic review priorities, not verified probabilities of fraud.
 
-## Local Setup
+## 💻 Installation
 
-Create a Python environment and install the project dependencies:
+Clone the repository:
+
+```bash
+git clone https://github.com/PYashas/ChainSentinel-AI.git
+cd ChainSentinel-AI
+```
+
+Install the dependencies in an appropriate Python environment:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -66,33 +96,56 @@ Create a `.env` file in the project directory:
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Run the blockchain collector and risk engine to generate local transaction data, then launch the dashboard:
+Never commit your actual API key to GitHub.
+
+## ▶️ Running the Application
+
+Collect historical blockchain transactions:
 
 ```bash
 python block_collector.py
+```
+
+Generate the transaction risk report:
+
+```bash
 python risk_engine.py
+```
+
+Launch the dashboard:
+
+```bash
 python -m streamlit run dashboard.py --server.address 127.0.0.1
 ```
 
-The AI investigation feature requires a valid Gemini API key and access to the configured model. API availability and quotas may vary.
+Open the local Streamlit URL displayed in your terminal.
 
-## Limitations
+Select a transaction and click **Investigate with AI** to request an AI-generated investigation report.
 
-- Uses Ethereum Sepolia testnet rather than mainnet.
-- Risk scores are educational heuristics, not validated fraud predictions.
-- Frequent sender activity and failed transactions can be normal blockchain behaviour.
-- AI-generated reports require human review and independent verification.
-- The project is not a production-ready fraud detection or compliance system.
+Gemini API access, model availability and usage quotas are required for the AI feature.
 
-## Future Improvements
+## 🤖 AI Investigation Capabilities
 
-- Persistent historical transaction storage
-- Improved wallet behaviour analytics
-- ERC-20 token transfer analysis
-- AI report downloads
-- Robust API retry and error handling
-- Additional blockchain security detection rules
+The Gemini integration can generate:
 
-## Disclaimer
+1. Transaction summaries.
+2. Explanations of triggered detection rules.
+3. Suggested investigation steps.
+4. Additional evidence requirements.
+5. Assessments with explicit limitations.
 
-ChainSentinel AI is an educational research and portfolio project. Its outputs should not be used as evidence of criminal activity or as a substitute for professional investigation.
+AI-generated explanations are investigative aids and require independent verification.
+
+## 🔮 Future Enhancements
+
+- Persistent blockchain transaction storage
+- ERC-20 token transfer monitoring
+- Expanded wallet behaviour analysis
+- Automated monitoring and notifications
+- AI investigation report downloads
+- API error handling and retry improvements
+- Unit tests and reproducible deployment
+
+## ⚠️ Disclaimer
+
+ChainSentinel AI is an educational cybersecurity and AI engineering project. It uses Ethereum Sepolia testnet data and rule-based heuristics. The application does not establish criminal intent, confirm fraud, or provide production-grade threat detection.
