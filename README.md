@@ -18,7 +18,6 @@ The project demonstrates how blockchain data collection, security analytics, and
 
 ## 🏗️ System Architecture
 
-```text
 Ethereum Sepolia Testnet
           |
           v
@@ -44,6 +43,23 @@ Ethereum Sepolia Testnet
           |
           v
   AI Investigation Report
+
+  Simpler one:
+
+  ```mermaid
+flowchart TD
+    A["Ethereum Sepolia Testnet"] --> B["Web3.py Block Collector"]
+    B --> C["Historical Transactions CSV"]
+    C --> D["Wallet Analyzer"]
+    C --> E["Rule-Based Risk Engine"]
+    D --> F["Wallet Summary CSV"]
+    E --> G["Risk Report CSV"]
+    G --> H["Streamlit Dashboard"]
+    H --> I["Select Transaction"]
+    I --> J["Gemini API"]
+    J --> K["AI Investigation Report"]
+```
+  
 ```
 
 ## 🛠️ Technology Stack
