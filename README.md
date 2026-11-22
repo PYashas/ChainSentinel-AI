@@ -62,6 +62,23 @@ flowchart TD
   
 ```
 
+## 📸 Application Screenshots
+
+### Blockchain Monitoring Dashboard
+
+ChainSentinel AI displays Ethereum Sepolia transaction statistics, review-priority distributions, and an interactive transaction investigation table.
+
+![ChainSentinel AI Dashboard](assets/dashboard-overview.png)
+
+### AI Transaction Investigator
+
+Select a blockchain transaction, inspect its risk indicators, and request an AI-assisted investigation report using Google Gemini.
+
+![AI Transaction Investigator](assets/ai-investigator.png)
+
+**Note:** AI investigations depend on Gemini API availability and usage quotas. Risk scores are heuristic indicators, not proof of malicious activity.
+
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
