@@ -59,8 +59,6 @@ flowchart TD
     I --> J["Gemini API"]
     J --> K["AI Investigation Report"]
 ```
-  
-```
 
 ## 📸 Application Screenshots
 
