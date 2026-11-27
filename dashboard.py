@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 from dotenv import load_dotenv
 from google import genai
+import time
 
 st.set_page_config(
     page_title="ChainSentinel AI",
@@ -15,7 +16,26 @@ st.set_page_config(
 st.title("🛡️ ChainSentinel AI")
 st.subheader("Blockchain Transaction Risk Monitoring")
 
-file_path = Path(__file__).resolve().parent / "data" / "risk_report.csv"
+
+base_dir = Path(__file__).resolve().parent
+
+local_data = base_dir / "data" / "risk_report.csv"
+demo_data = base_dir / "demo_data" / "risk_report.csv"
+
+file_path = local_data if local_data.exists() else demo_data
+if file_path == demo_data:
+    st.info(
+        "Demo Mode: Displaying a historical Ethereum "
+        "Sepolia testnet transaction snapshot."
+    )
+else:
+    st.caption("Data source: Local transaction risk report.")
+
+st.caption(
+    "Risk scores indicate investigation priority, "
+    "not confirmed fraud or malicious activity."
+)
+
 
 if not file_path.exists():
     st.error("Risk report not found. Run risk_engine.py first.")
@@ -64,7 +84,7 @@ filtered_df = df[
 
 st.dataframe(
     filtered_df,
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -101,9 +121,21 @@ project_dir = Path(__file__).resolve().parent
 load_dotenv(project_dir / ".env")
 
 api_key = os.getenv("GEMINI_API_KEY")
+ai_enabled = os.getenv(
+    "ENABLE_LIVE_AI", "false"
+).strip().lower() == "true"
 
-if not api_key:
-    st.error("Gemini API key not found in .env")
+if not ai_enabled:
+    st.info(
+        "Live AI investigations are currently disabled. "
+        "You can still explore blockchain risk reports."
+    )
+
+elif not api_key:
+    st.warning(
+        "AI investigations are temporarily unavailable. "
+        "Other dashboard features remain operational."
+    )
 
 elif df.empty:
     st.warning("No transactions available for investigation.")
@@ -140,7 +172,27 @@ else:
     )
 
     # Step 4: AI investigation button
+    if "last_ai_request" not in st.session_state:
+        st.session_state.last_ai_request = 0.0
+
+    cooldown = 30
+
+    elapsed = time.monotonic() - (
+        st.session_state.last_ai_request
+    )
+
     if st.button("🔍 Investigate with AI"):
+
+        if elapsed < cooldown:
+            st.warning(
+                "Please wait 30 seconds between "
+                "AI investigation requests."
+            )
+            st.stop()
+
+        st.session_state.last_ai_request = (
+            time.monotonic()
+        )
 
         with st.spinner("Gemini is analysing the transaction..."):
 
@@ -160,7 +212,15 @@ ETH Value: {selected_tx['amount_eth']}
 Gas Used: {selected_tx['gas_used']}
 Execution Status: {selected_tx['status']}
 Risk Score: {selected_tx['risk_score']}
+Review Priority: {selected_tx['review_priority']}
 Detection Reasons: {selected_tx['risk_reasons']}
+
+- Preserve the supplied review priority exactly.
+- Do not independently reclassify the risk score.
+- Treat risk scores as heuristic indicators,
+  not probabilities of fraud.
+- Do not make definitive claims about financial
+  losses without supporting evidence.
 
 Provide the following:
 
@@ -188,16 +248,34 @@ Important:
                     response.text or "No response returned."
                 )
 
+
             except Exception as error:
 
-                st.error(
-                    "Gemini investigation failed. "
-                    "Please check your model availability or API quota."
+                status_code = str(
+                    getattr(error, "code", "")
                 )
 
-                st.caption(
-                    f"Error type: {type(error).__name__}"
-                )
+                if status_code == "429":
+                    st.warning(
+                        "AI request limit reached. "
+                        "Please try again later."
+                    )
+
+                elif status_code in ("401", "403"):
+                    st.error(
+                        "AI authentication or access failed."
+                    )
+
+                elif status_code in ("500", "502", "503", "504"):
+                    st.warning(
+                        "AI service is temporarily unavailable. "
+                        "Please try again later."
+                    )
+
+                else:
+                    st.error(
+                        "AI investigation could not be completed."
+                    )
 
 st.caption(
     "AI-generated explanations are investigative aids, "
